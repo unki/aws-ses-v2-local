@@ -59,6 +59,7 @@ const handler: RequestHandler = async (req, res) => {
 		},
 		attachments: [],
 		at: getCurrentTimestamp(),
+		source: 'sent',
 	});
 
 	res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?><SendEmailResponse xmlns="http://ses.amazonaws.com/doc/2010-12-01/"><SendEmailResult><MessageId>${messageId}</MessageId></SendEmailResult></SendEmailResponse>`);

@@ -130,6 +130,7 @@ const handleSimple: RequestHandler = async (req, res) => {
 		},
 		attachments: [],
 		at: getCurrentTimestamp(),
+		source: 'sent',
 	});
 
 	res.status(200).send({MessageId: messageId});
@@ -167,6 +168,7 @@ const handleRaw: RequestHandler = async (req, res) => {
 		},
 		attachments: message.attachments.map((a) => ({...a, content: a.content.toString('base64')})),
 		at: getCurrentTimestamp(),
+		source: 'sent',
 	});
 
 	res.status(200).send({MessageId: messageId});
@@ -219,6 +221,7 @@ const handleTemplate: RequestHandler = (req, res) => {
 		},
 		attachments: [],
 		at: getCurrentTimestamp(),
+		source: 'sent',
 	});
 
 	res.status(200).send({MessageId: messageId});

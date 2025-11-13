@@ -12,6 +12,8 @@ import v2SendEmail from './v2/sendEmail';
 import v2SendBulkEmail from './v2/sendBulkEmail';
 import {getStoreReadonly, clearStore} from './store';
 import {createEmlContent} from './emlFile';
+import {parseReceiveConfigFromEnv} from './receiveConfig';
+import {startSMTPReceiveServers} from './smtpReceiveServer';
 
 export type Config = {
 	host: string;
@@ -132,6 +134,20 @@ const server = async (partialConfig: Partial<Config> = {}): Promise<Server> => {
 
 	return new Promise((resolve) => {
 		const s = app.listen(config.port, config.host, () => {
+			// Start SMTP receive servers if configured
+			const startReceiveServers = async () => {
+				try {
+					const receiveConfig = parseReceiveConfigFromEnv();
+					if (receiveConfig) {
+						await startSMTPReceiveServers(receiveConfig);
+					}
+				} catch (error) {
+					console.error('aws-ses-v2-local: Failed to start SMTP receive servers:', error);
+					// Don't fail the entire server startup if SMTP receive fails
+				}
+			};
+
+			void startReceiveServers();
 			resolve(s);
 		});
 	});

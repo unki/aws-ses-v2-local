@@ -23,6 +23,7 @@ export type Email = {
 	};
 	attachments: {content: string; contentType: string; filename?: string | undefined; size: number}[];
 	at: number;
+	source: 'sent' | 'received';
 };
 
 export const templateSchema = z.object({

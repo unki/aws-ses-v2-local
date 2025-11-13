@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 
+import dotenv from 'dotenv';
 import {argv} from 'yargs';
 import server, {type Config} from '.';
 import {getAddress} from './address';
+
+// Load environment variables from .env file
+dotenv.config();
 
 // Parse the command line optional host and port arguments.
 

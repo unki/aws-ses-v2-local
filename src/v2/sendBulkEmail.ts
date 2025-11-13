@@ -154,6 +154,7 @@ const handler: RequestHandler = (req, res, next) => {
 			},
 			attachments: [],
 			at: getCurrentTimestamp(),
+			source: 'sent',
 		};
 
 		saveEmail(email);
